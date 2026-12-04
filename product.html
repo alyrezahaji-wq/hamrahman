@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جزئیات محصول | همراه من</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root {
+  --bg: #f9fafb; --card: #ffffff; --tx: #10243e; --mu: #5b6b82;
+  --pr: #1d6fe8; --pr-light: #e6f0ff; --gr: #12a150; --rd: #e5383b;
+  --bd: #e5e7eb; --sh: 0 4px 20px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Vazirmatn, Tahoma, sans-serif; background: var(--bg); color: var(--tx); line-height: 1.8; display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1; padding: 40px 20px; max-width: 1000px; margin: 0 auto; width: 100%; }
+header { background: #fff; border-bottom: 1px solid var(--bd); padding: 15px 20px; }
+.header-content { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; color: var(--tx); text-decoration: none; }
+.logo img { height: 40px; }
+.product-page { display: flex; gap: 40px; background: var(--card); border: 1px solid var(--bd); border-radius: 24px; padding: 40px; box-shadow: var(--sh); }
+.product-image-container { flex: 1; display: flex; align-items: center; justify-content: center; background: #f0f4f8; border-radius: 20px; padding: 40px; }
+.product-image-container img { max-width: 100%; height: auto; max-height: 400px; object-fit: contain; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.product-details { flex: 1.2; display: flex; flex-direction: column; justify-content: center; }
+.product-title { font-size: 32px; font-weight: 800; margin: 0 0 16px; color: var(--tx); }
+.product-desc { font-size: 16px; color: var(--mu); margin-bottom: 30px; line-height: 1.8; text-align: justify; }
+.product-features { list-style: none; padding: 0; margin: 0 0 30px; }
+.product-features li { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 600; color: var(--tx); }
+.product-features li::before { content: '✅'; font-size: 18px; color: var(--gr); }
+.product-price { font-size: 26px; font-weight: 800; color: var(--pr); margin-bottom: 30px; }
+.buy-btn { background: var(--gr); color: #fff; border: none; border-radius: 14px; padding: 16px 30px; font-size: 18px; font-weight: 800; cursor: pointer; transition: all 0.3s; text-align: center; width: 100%; box-shadow: 0 4px 15px rgba(18,161,80,0.3); }
+.buy-btn:hover { background: #0d7a3c; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(18,161,80,0.5); }
+.buy-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+.back-btn { display: inline-block; margin-top: 20px; color: var(--pr); font-weight: 600; text-align: center; width: 100%; text-decoration: none; }
+.back-btn:hover { text-decoration: underline; }
+@media (max-width: 768px) { .product-page { flex-direction: column; padding: 20px; } .product-title { font-size: 24px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-content">
+    <a class="logo" href="index.html"><img src="logo.png" alt="لوگو" onerror="this.style.display='none'">همراه من</a>
+    <a href="index.html" style="color:var(--pr); text-decoration:none; font-weight:600;">بازگشت به سایت</a>
+  </div>
+</header>
+
+<main id="product-content">
+  <p style="text-align:center;">در حال بارگذاری...</p>
+</main>
+
+<script>
+// دیتابیس کامل محصولات با توضیحات و ویژگی‌ها
+const productsDB = {
+  'nfc-tag': { 
+    title: 'تگ NFC و QR هوشمند', 
+    price: '۲۵۰,۰۰۰ تومان', 
+    img: 'products/nfc-tag.jpg', 
+    desc: 'این تگ هوشمند با پشتیبانی همزمان از تکنولوژی NFC و QR Code، بهترین گزینه برای اتصال به کیف، کوله‌پشتی و وسایل شخصی شماست. با یک تماس ساده گوشی، اطلاعات ضروری شما نمایش داده می‌شود. طراحی بادوام و ضدآب آن تضمین می‌کند که در برابر شرایط سخت محیطی مقاومت کند. استفاده از این تگ بسیار ساده است؛ کافیست آن را به وسیله‌ای که ممکن است گم شود متصل کنید تا در صورت گم شدن، فرد پیداکننده با اسکن آن بلافاصله به اطلاعات شما دسترسی پیدا کند.', 
+    features: ['بدنه ضدآب و مقاوم', 'پشتیبانی از NFC و QR', 'چاپ لیزری دائمی', 'طراحی مینیمال و سبک'] 
+  },
+  'medical-card': { 
+    title: 'کارت شناسایی اضطراری', 
+    price: '۱۵۰,۰۰۰ تومان', 
+    img: 'products/medical-card.jpg', 
+    desc: 'کارت شناسایی پزشکی همراه من، برای مواقعی که نیاز به دسترسی سریع به اطلاعات حیاتی شماست طراحی شده است. این کارت به گونه‌ای ساخته شده که به راحتی در کیف پول یا جیب شما جای بگیرد. اطلاعاتی مانند گروه خونی، بیماری‌های خاص و شماره تماس اضطراری روی این کارت قابل درج است. در مواقع اضطراری، تیم پزشکی یا هر فرد دیگری می‌تواند با اسکن QR Code روی کارت، به این اطلاعات دسترسی پیدا کند و اقدامات لازم را سریع‌تر انجام دهد.', 
+    features: ['دارای QR Code اختصاصی', 'قابل چاپ اطلاعات پزشکی', 'جنس PVC مقاوم', 'ابعاد استاندارد کارت'] 
+  },
+  'pet-tag': { 
+    title: 'تگ قلاده حیوان خانگی', 
+    price: '۲۰۰,۰۰۰ تومان', 
+    img: 'products/pet-tag.jpg', 
+    desc: 'اگر حیوان خانگی شما گم شود، این تگ می‌تواند نجات‌بخش باشد. با اسکن این تگ توسط هر فردی، صفحه اطلاعات حیوان شما باز می‌شود و می‌تواند بلافاصله با شما تماس بگیرد. طراحی سبک و مقاوم این تگ باعث می‌شود برای حیوان آزاردهنده نباشد. همچنین می‌توانید اطلاعاتی مانند نام حیوان، نژاد، سن و نیازهای پزشکی خاص آن را در پروفایل خود ثبت کنید تا در صورت پیدا شدن، بهترین مراقبت از او انجام شود.', 
+    features: ['ضدآب و مقاوم', 'حلقه اتصال استاندارد', 'وزن بسیار سبک', 'قابل استفاده برای سگ و گربه'] 
+  },
+  'car-plate': { 
+    title: 'پلاک خودرو هوشمند', 
+    price: '۱۸۰,۰۰۰ تومان', 
+    img: 'products/car-plate.jpg', 
+    desc: 'برای مواقعی که پارک دوبل کرده‌اید یا خودروی شما مانع شده است، این پلاک هوشمند به دیگران اجازه می‌دهد بدون نیاز به ثبت شماره شما، مستقیماً با شما تماس بگیرند. با اسکن QR Code روی پلاک، صفحه تماس اضطراری شما باز می‌شود و شخص می‌تواند با شماره شما تماس بگیرد. این محصول حریم خصوصی شما را حفظ می‌کند و از درج مستقیم شماره تلفن روی خودرو جلوگیری می‌کند.', 
+    features: ['مقاوم در برابر آفتاب', 'چسب قوی و باکیفیت', 'دسترسی بدون ثبت‌نام', 'حریم خصوصی حفظ می‌شود'] 
+  },
+  'wristband': { 
+    title: 'دستبند هوشمند', 
+    price: '۳۲۰,۰۰۰ تومان', 
+    img: 'products/wristband.jpg', 
+    desc: 'دستبند هوشمند همراه من، برای کودکان و سالمندان طراحی شده است. در صورت گم شدن، هر کسی می‌تواند با اسکن دستبند، با والدین یا مراقب تماس بگیرد. بند سیلیکونی نرم و قابل تنظیم آن باعث می‌شود برای مدت طولانی بدون ایجاد حساسیت قابل استفاده باشد. این دستبند به ویژه برای کودکانی که در مکان‌های شلوغ ممکن است گم شوند یا سالمندانی که دچار آلزایمر هستند، یک وسیله ایمنی ضروری است.', 
+    features: ['بند سیلیکونی نرم', 'قابل تنظیم برای همه سنین', 'دارای QR و NFC', 'اطلاعات پزشکی اضطراری'] 
+  },
+  'personal-card': { 
+    title: 'کارت شناسایی شخصی', 
+    price: '۱۴۰,۰۰۰ تومان', 
+    img: 'products/personal-card.jpg', 
+    desc: 'کارت شناسایی شخصی با طراحی مدرن و QR اختصاصی. این کارت برای افرادی که نیاز به اشتراک‌گذاری سریع اطلاعات تماس یا پروفایل دارند بسیار مناسب است. می‌توانید آن را در کیف پول خود قرار دهید یا به عنوان یک کارت ویزیت هوشمند استفاده کنید. با اسکن این کارت، تمام اطلاعاتی که در پروفایل خود تنظیم کرده‌اید (مانند نام، ایمیل، شماره تماس و...) نمایش داده می‌شود. جنس مقاوم و ضدخش آن تضمین می‌کند که برای مدت طولانی سالم بماند.', 
+    features: ['طراحی مینیمال', 'قابل چاپ اطلاعات دلخواه', 'جنس PVC ضدخش', 'QR دائمی و بدون تمدید'] 
+  }
+};
+
+const urlParams = new URLSearchParams(window.location.search);
+const productId = urlParams.get('id');
+const emailFromUrl = urlParams.get('email'); 
+const product = productsDB[productId];
+const content = document.getElementById('product-content');
+
+const currentUserEmail = emailFromUrl || localStorage.getItem('hm_sess');
+const users = JSON.parse(localStorage.getItem('hm_users') || '[]');
+const profiles = JSON.parse(localStorage.getItem('hm_profiles') || '[]');
+const currentUser = users.find(u => u.email === currentUserEmail);
+const userProfiles = profiles.filter(p => p.owner === currentUserEmail);
+
+if (product) {
+  document.title = product.title + ' | همراه من';
+  
+  let profileOptions = '';
+  let btnDisabled = true;
+  let warningMsg = '';
+
+  if (!currentUser) {
+    profileOptions = '<option value="">برای خرید باید ابتدا وارد حساب خود شوید.</option>';
+    warningMsg = '<p style="color:var(--rd); font-size:12px; margin-top:5px;">ابتدا از سایت اصلی وارد شوید.</p>';
+  } else if (userProfiles.length === 0) {
+    profileOptions = '<option value="">شما هنوز هیچ پروفایلی نساخته‌اید.</option>';
+    warningMsg = '<p style="color:var(--rd); font-size:12px; margin-top:5px;">ابتدا یک پروفایل در داشبورد بسازید.</p>';
+  } else {
+    profileOptions = userProfiles.map(p => `<option value="${p.id}">${p.name} (${p.type})</option>`).join('');
+    btnDisabled = false;
+  }
+
+  content.innerHTML = `
+    <div class="product-page">
+      <div class="product-image-container"><img src="${product.img}" alt="${product.title}" onerror="this.src='logo.png'; this.style.maxHeight='150px';"></div>
+      <div class="product-details">
+        <h1 class="product-title">${product.title}</h1>
+        <p class="product-desc">${product.desc}</p>
+        <ul class="product-features">${product.features.map(f => `<li>${f}</li>`).join('')}</ul>
+        <div class="product-price">${product.price}</div>
+        <div style="margin-bottom: 20px;">
+          <label style="display:block; margin-bottom:8px; font-weight:600;">کدام QR روی این محصول حک شود؟</label>
+          <select id="selected-profile" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--bd); font-family:inherit; background: var(--bg); color: var(--tx);">
+            ${profileOptions}
+          </select>
+          ${warningMsg}
+        </div>
+        <button class="buy-btn" onclick="placeOrder('${product.title}', '${product.price}')" ${btnDisabled ? 'disabled' : ''}>افزودن به سبد خرید</button>
+        <a href="index.html#shop" class="back-btn">← بازگشت به فروشگاه</a>
+      </div>
+    </div>
+  `;
+} else {
+  content.innerHTML = `<div style="text-align:center; padding:50px;"><h2>محصول یافت نشد!</h2><a href="index.html#shop">بازگشت به فروشگاه</a></div>`;
+}
+
+function placeOrder(title, price) {
+    if (!currentUser) {
+        alert('برای ثبت سفارش باید وارد حساب کاربری خود شوید.');
+        window.location.href = 'index.html#login';
+        return;
+    }
+    const selectBox = document.getElementById('selected-profile');
+    const selectedProfileId = selectBox.value;
+    if (!selectedProfileId) {
+        alert('لطفاً مشخص کنید که QR کدام پروفایل روی این محصول حک شود.');
+        return;
+    }
+    const selectedProfile = userProfiles.find(p => p.id === selectedProfileId);
+    let orders = JSON.parse(localStorage.getItem('hm_orders') || '[]');
+    const newOrder = {
+        id: 'ORD-' + Math.floor(Math.random() * 10000),
+        customerName: currentUser.name,
+        customerEmail: currentUser.email,
+        productName: title,
+        linkedProfileName: selectedProfile.name,
+        linkedProfileToken: selectedProfile.token,
+        date: Date.now(),
+        status: 'pending'
+    };
+    orders.push(newOrder);
+    localStorage.setItem('hm_orders', JSON.stringify(orders));
+    alert(`سفارش شما برای محصول "${title}" با QR پروفایل "${selectedProfile.name}" ثبت شد.`);
+    window.location.href = 'index.html#shop';
+}
+</script>
+</body>
+</html>
