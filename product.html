@@ -46,84 +46,84 @@ header { background: #fff; border-bottom: 1px solid var(--bd); padding: 15px 20p
 </header>
 
 <main id="product-content">
-  <p style="text-align:center;">در حال بارگذاری...</p>
+  <p style="text-align:center; padding: 50px;">در حال بارگذاری...</p>
 </main>
 
 <script>
-// دیتابیس کامل محصولات با توضیحات و ویژگی‌ها
+// ==================== تنظیمات ====================
+const API = 'api.php';
 const productsDB = {
-  'nfc-tag': { 
-    title: 'تگ NFC و QR هوشمند', 
-    price: '۲۵۰,۰۰۰ تومان', 
-    img: 'products/nfc-tag.jpg', 
-    desc: 'این تگ هوشمند با پشتیبانی همزمان از تکنولوژی NFC و QR Code، بهترین گزینه برای اتصال به کیف، کوله‌پشتی و وسایل شخصی شماست. با یک تماس ساده گوشی، اطلاعات ضروری شما نمایش داده می‌شود. طراحی بادوام و ضدآب آن تضمین می‌کند که در برابر شرایط سخت محیطی مقاومت کند. استفاده از این تگ بسیار ساده است؛ کافیست آن را به وسیله‌ای که ممکن است گم شود متصل کنید تا در صورت گم شدن، فرد پیداکننده با اسکن آن بلافاصله به اطلاعات شما دسترسی پیدا کند.', 
-    features: ['بدنه ضدآب و مقاوم', 'پشتیبانی از NFC و QR', 'چاپ لیزری دائمی', 'طراحی مینیمال و سبک'] 
-  },
-  'medical-card': { 
-    title: 'کارت شناسایی اضطراری', 
-    price: '۱۵۰,۰۰۰ تومان', 
-    img: 'products/medical-card.jpg', 
-    desc: 'کارت شناسایی پزشکی همراه من، برای مواقعی که نیاز به دسترسی سریع به اطلاعات حیاتی شماست طراحی شده است. این کارت به گونه‌ای ساخته شده که به راحتی در کیف پول یا جیب شما جای بگیرد. اطلاعاتی مانند گروه خونی، بیماری‌های خاص و شماره تماس اضطراری روی این کارت قابل درج است. در مواقع اضطراری، تیم پزشکی یا هر فرد دیگری می‌تواند با اسکن QR Code روی کارت، به این اطلاعات دسترسی پیدا کند و اقدامات لازم را سریع‌تر انجام دهد.', 
-    features: ['دارای QR Code اختصاصی', 'قابل چاپ اطلاعات پزشکی', 'جنس PVC مقاوم', 'ابعاد استاندارد کارت'] 
-  },
-  'pet-tag': { 
-    title: 'تگ قلاده حیوان خانگی', 
-    price: '۲۰۰,۰۰۰ تومان', 
-    img: 'products/pet-tag.jpg', 
-    desc: 'اگر حیوان خانگی شما گم شود، این تگ می‌تواند نجات‌بخش باشد. با اسکن این تگ توسط هر فردی، صفحه اطلاعات حیوان شما باز می‌شود و می‌تواند بلافاصله با شما تماس بگیرد. طراحی سبک و مقاوم این تگ باعث می‌شود برای حیوان آزاردهنده نباشد. همچنین می‌توانید اطلاعاتی مانند نام حیوان، نژاد، سن و نیازهای پزشکی خاص آن را در پروفایل خود ثبت کنید تا در صورت پیدا شدن، بهترین مراقبت از او انجام شود.', 
-    features: ['ضدآب و مقاوم', 'حلقه اتصال استاندارد', 'وزن بسیار سبک', 'قابل استفاده برای سگ و گربه'] 
-  },
-  'car-plate': { 
-    title: 'پلاک خودرو هوشمند', 
-    price: '۱۸۰,۰۰۰ تومان', 
-    img: 'products/car-plate.jpg', 
-    desc: 'برای مواقعی که پارک دوبل کرده‌اید یا خودروی شما مانع شده است، این پلاک هوشمند به دیگران اجازه می‌دهد بدون نیاز به ثبت شماره شما، مستقیماً با شما تماس بگیرند. با اسکن QR Code روی پلاک، صفحه تماس اضطراری شما باز می‌شود و شخص می‌تواند با شماره شما تماس بگیرد. این محصول حریم خصوصی شما را حفظ می‌کند و از درج مستقیم شماره تلفن روی خودرو جلوگیری می‌کند.', 
-    features: ['مقاوم در برابر آفتاب', 'چسب قوی و باکیفیت', 'دسترسی بدون ثبت‌نام', 'حریم خصوصی حفظ می‌شود'] 
-  },
-  'wristband': { 
-    title: 'دستبند هوشمند', 
-    price: '۳۲۰,۰۰۰ تومان', 
-    img: 'products/wristband.jpg', 
-    desc: 'دستبند هوشمند همراه من، برای کودکان و سالمندان طراحی شده است. در صورت گم شدن، هر کسی می‌تواند با اسکن دستبند، با والدین یا مراقب تماس بگیرد. بند سیلیکونی نرم و قابل تنظیم آن باعث می‌شود برای مدت طولانی بدون ایجاد حساسیت قابل استفاده باشد. این دستبند به ویژه برای کودکانی که در مکان‌های شلوغ ممکن است گم شوند یا سالمندانی که دچار آلزایمر هستند، یک وسیله ایمنی ضروری است.', 
-    features: ['بند سیلیکونی نرم', 'قابل تنظیم برای همه سنین', 'دارای QR و NFC', 'اطلاعات پزشکی اضطراری'] 
-  },
-  'personal-card': { 
-    title: 'کارت شناسایی شخصی', 
-    price: '۱۴۰,۰۰۰ تومان', 
-    img: 'products/personal-card.jpg', 
-    desc: 'کارت شناسایی شخصی با طراحی مدرن و QR اختصاصی. این کارت برای افرادی که نیاز به اشتراک‌گذاری سریع اطلاعات تماس یا پروفایل دارند بسیار مناسب است. می‌توانید آن را در کیف پول خود قرار دهید یا به عنوان یک کارت ویزیت هوشمند استفاده کنید. با اسکن این کارت، تمام اطلاعاتی که در پروفایل خود تنظیم کرده‌اید (مانند نام، ایمیل، شماره تماس و...) نمایش داده می‌شود. جنس مقاوم و ضدخش آن تضمین می‌کند که برای مدت طولانی سالم بماند.', 
-    features: ['طراحی مینیمال', 'قابل چاپ اطلاعات دلخواه', 'جنس PVC ضدخش', 'QR دائمی و بدون تمدید'] 
-  }
+  'nfc-tag': { title: 'تگ NFC و QR هوشمند', price: '۲۵۰,۰۰۰ تومان', img: 'products/nfc-tag.jpg', desc: 'این تگ هوشمند با پشتیبانی همزمان از تکنولوژی NFC و QR Code، بهترین گزینه برای اتصال به کیف، کوله‌پشتی و وسایل شخصی شماست...', features: ['بدنه ضدآب و مقاوم', 'پشتیبانی از NFC و QR', 'چاپ لیزری دائمی', 'طراحی مینیمال و سبک'] },
+  'medical-card': { title: 'کارت شناسایی اضطراری', price: '۱۵۰,۰۰۰ تومان', img: 'products/medical-card.jpg', desc: 'کارت شناسایی پزشکی همراه من، برای مواقعی که نیاز به دسترسی سریع به اطلاعات حیاتی شماست طراحی شده است...', features: ['دارای QR Code اختصاصی', 'قابل چاپ اطلاعات پزشکی', 'جنس PVC مقاوم', 'ابعاد استاندارد کارت'] },
+  'pet-tag': { title: 'تگ قلاده حیوان خانگی', price: '۲۰۰,۰۰۰ تومان', img: 'products/pet-tag.jpg', desc: 'اگر حیوان خانگی شما گم شود، این تگ می‌تواند نجات‌بخش باشد...', features: ['ضدآب و مقاوم', 'حلقه اتصال استاندارد', 'وزن بسیار سبک', 'قابل استفاده برای سگ و گربه'] },
+  'car-plate': { title: 'پلاک خودرو هوشمند', price: '۱۸۰,۰۰۰ تومان', img: 'products/car-plate.jpg', desc: 'برای مواقعی که پارک دوبل کرده‌اید یا خودروی شما مانع شده است، این پلاک هوشمند به دیگران اجازه می‌دهد بدون نیاز به ثبت شماره شما، مستقیماً با شما تماس بگیرند...', features: ['مقاوم در برابر آفتاب', 'چسب قوی و باکیفیت', 'دسترسی بدون ثبت‌نام', 'حریم خصوصی حفظ می‌شود'] },
+  'wristband': { title: 'دستبند هوشمند', price: '۳۲۰,۰۰۰ تومان', img: 'products/wristband.jpg', desc: 'دستبند هوشمند همراه من، برای کودکان و سالمندان طراحی شده است...', features: ['بند سیلیکونی نرم', 'قابل تنظیم برای همه سنین', 'دارای QR و NFC', 'اطلاعات پزشکی اضطراری'] },
+  'personal-card': { title: 'کارت شناسایی شخصی', price: '۱۴۰,۰۰۰ تومان', img: 'products/personal-card.jpg', desc: 'کارت شناسایی شخصی با طراحی مدرن و QR اختصاصی...', features: ['طراحی مینیمال', 'قابل چاپ اطلاعات دلخواه', 'جنس PVC ضدخش', 'QR دائمی و بدون تمدید'] }
 };
 
 const urlParams = new URLSearchParams(window.location.search);
 const productId = urlParams.get('id');
-const emailFromUrl = urlParams.get('email'); 
 const product = productsDB[productId];
 const content = document.getElementById('product-content');
 
-const currentUserEmail = emailFromUrl || localStorage.getItem('hm_sess');
-const users = JSON.parse(localStorage.getItem('hm_users') || '[]');
-const profiles = JSON.parse(localStorage.getItem('hm_profiles') || '[]');
-const currentUser = users.find(u => u.email === currentUserEmail);
-const userProfiles = profiles.filter(p => p.owner === currentUserEmail);
+// ==================== توابع ارتباط با API ====================
+async function apiGet(action, params = {}) {
+  const q = new URLSearchParams({ action, ...params });
+  const res = await fetch(API + '?' + q.toString());
+  return res.json();
+}
+async function apiPost(action, data = {}) {
+  const res = await fetch(API + '?action=' + action, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  return res.json();
+}
 
-if (product) {
+// ==================== منطق اصلی صفحه ====================
+async function initPage() {
+  if (!product) {
+    content.innerHTML = `<div style="text-align:center; padding:50px;"><h2>محصول یافت نشد!</h2><a href="index.html#shop">بازگشت به فروشگاه</a></div>`;
+    return;
+  }
+
   document.title = product.title + ' | همراه من';
-  
+
+  // گرفتن ایمیل کاربر از localStorage (که در index.html ذخیره کرده‌ایم)
+  const currentUserEmail = localStorage.getItem('hm_user_email');
+
+  // گرفتن نام کاربر از دیتابیس (چون ما فقط ایمیل رو ذخیره کرده بودیم)
+  let currentUserName = '';
+  if (currentUserEmail) {
+    try {
+      const userData = await apiGet('get_users');
+      const foundUser = userData.find(u => u.email === currentUserEmail);
+      if (foundUser) currentUserName = foundUser.name;
+    } catch(e) {}
+  }
+
   let profileOptions = '';
   let btnDisabled = true;
   let warningMsg = '';
+  let userProfiles = [];
 
-  if (!currentUser) {
+  if (!currentUserEmail) {
     profileOptions = '<option value="">برای خرید باید ابتدا وارد حساب خود شوید.</option>';
     warningMsg = '<p style="color:var(--rd); font-size:12px; margin-top:5px;">ابتدا از سایت اصلی وارد شوید.</p>';
-  } else if (userProfiles.length === 0) {
-    profileOptions = '<option value="">شما هنوز هیچ پروفایلی نساخته‌اید.</option>';
-    warningMsg = '<p style="color:var(--rd); font-size:12px; margin-top:5px;">ابتدا یک پروفایل در داشبورد بسازید.</p>';
   } else {
-    profileOptions = userProfiles.map(p => `<option value="${p.id}">${p.name} (${p.type})</option>`).join('');
-    btnDisabled = false;
+    try {
+      userProfiles = await apiPost('get_profiles', { email: currentUserEmail });
+      if (!Array.isArray(userProfiles)) userProfiles = [];
+    } catch(e) { userProfiles = []; }
+
+    if (userProfiles.length === 0) {
+      profileOptions = '<option value="">شما هنوز هیچ پروفایلی نساخته‌اید.</option>';
+      warningMsg = '<p style="color:var(--rd); font-size:12px; margin-top:5px;">ابتدا یک پروفایل در داشبورد بسازید.</p>';
+    } else {
+      profileOptions = userProfiles.map(p => `<option value="${p.id}">${p.name} (${p.type})</option>`).join('');
+      btnDisabled = false;
+    }
   }
 
   content.innerHTML = `
@@ -146,12 +146,15 @@ if (product) {
       </div>
     </div>
   `;
-} else {
-  content.innerHTML = `<div style="text-align:center; padding:50px;"><h2>محصول یافت نشد!</h2><a href="index.html#shop">بازگشت به فروشگاه</a></div>`;
+
+  // ذخیره کردن لیست پروفایل‌ها برای استفاده در تابع ثبت سفارش
+  window.userProfilesList = userProfiles;
+  window.currentUserEmail = currentUserEmail;
+  window.currentUserName = currentUserName;
 }
 
-function placeOrder(title, price) {
-    if (!currentUser) {
+async function placeOrder(title, price) {
+    if (!window.currentUserEmail) {
         alert('برای ثبت سفارش باید وارد حساب کاربری خود شوید.');
         window.location.href = 'index.html#login';
         return;
@@ -162,23 +165,33 @@ function placeOrder(title, price) {
         alert('لطفاً مشخص کنید که QR کدام پروفایل روی این محصول حک شود.');
         return;
     }
-    const selectedProfile = userProfiles.find(p => p.id === selectedProfileId);
-    let orders = JSON.parse(localStorage.getItem('hm_orders') || '[]');
-    const newOrder = {
-        id: 'ORD-' + Math.floor(Math.random() * 10000),
-        customerName: currentUser.name,
-        customerEmail: currentUser.email,
-        productName: title,
-        linkedProfileName: selectedProfile.name,
-        linkedProfileToken: selectedProfile.token,
-        date: Date.now(),
-        status: 'pending'
-    };
-    orders.push(newOrder);
-    localStorage.setItem('hm_orders', JSON.stringify(orders));
-    alert(`سفارش شما برای محصول "${title}" با QR پروفایل "${selectedProfile.name}" ثبت شد.`);
-    window.location.href = 'index.html#shop';
+    
+    const selectedProfile = window.userProfilesList.find(p => p.id === selectedProfileId);
+    const btn = document.querySelector('.buy-btn');
+    btn.disabled = true;
+    btn.textContent = 'در حال ثبت سفارش...';
+
+    try {
+        await apiPost('place_order', {
+            customer_email: window.currentUserEmail,
+            customer_name: window.currentUserName || window.currentUserEmail,
+            product_name: title,
+            linked_profile_id: selectedProfile.id,
+            linked_profile_name: selectedProfile.name,
+            linked_profile_token: selectedProfile.token
+        });
+        
+        alert(`سفارش شما برای محصول "${title}" با QR پروفایل "${selectedProfile.name}" ثبت شد.`);
+        window.location.href = 'index.html#shop';
+    } catch(e) {
+        alert('خطا در ثبت سفارش. لطفاً دوباره تلاش کنید.');
+        btn.disabled = false;
+        btn.textContent = 'افزودن به سبد خرید';
+    }
 }
+
+// اجرای اولیه صفحه
+initPage();
 </script>
 </body>
 </html>

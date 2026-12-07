@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>همراه من | پروفایل هوشمند QR</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="logo.png">
 <style>
-  /*alireza haji 40211126023*/
 /* ==================== CSS ==================== */
 :root {
   --bg: #f9fafb; --card: #ffffff; --tx: #10243e; --mu: #5b6b82;
@@ -33,28 +31,50 @@ a { color: var(--pr); text-decoration: none; }
 h2 { margin: 40px 0 20px; font-weight: 800; font-size: 24px; text-align: center; position: relative; }
 h2::after { content: ''; display: block; width: 40px; height: 4px; background: var(--pr); border-radius: 2px; margin: 8px auto 0; }
 
-/* Header & Logo */
+/* ==================== Header & Responsive Menu ==================== */
 header { position: fixed; top: 15px; left: 20px; right: 20px; z-index: 100; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 20px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); padding: 10px 0; }
 @media(prefers-color-scheme:dark) { :root:not([data-theme=light]) header { background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3); } }
 header.scrolled { top: 10px !important; left: 15px !important; right: 15px !important; background: rgba(255, 255, 255, 0.98) !important; backdrop-filter: blur(24px) !important; -webkit-backdrop-filter: blur(24px) !important; border: 1px solid rgba(255, 255, 255, 1) !important; box-shadow: 0 15px 35px -10px rgba(0,0,0,0.08), 0 0 20px rgba(255,255,255,0.8) !important; border-radius: 20px !important; }
 @media(prefers-color-scheme:dark) { :root:not([data-theme=light]) header.scrolled { background: rgba(30, 41, 59, 0.98) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; box-shadow: 0 15px 35px -10px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.05) !important; } }
-header .w { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 24px; flex-wrap: wrap; max-width: 1400px; margin: 0 auto; transition: padding 0.4s ease; }
-.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; color: var(--tx); transition: all 0.4s ease; }
+
+header .w { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 24px; flex-wrap: nowrap; max-width: 1400px; margin: 0 auto; transition: padding 0.4s ease; position: relative; }
+
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; color: var(--tx); transition: all 0.4s ease; order: 1; }
 .logo img { height: 50px; width: auto; border-radius: 12px; transition: height 0.4s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
 header.scrolled .logo img { height: 42px; }
 header.scrolled .logo { font-size: 20px; }
-nav { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+nav { display: flex; gap: 12px; flex-wrap: nowrap; align-items: center; order: 2; }
 nav .btn { padding: 8px 20px; font-size: 14px; border-radius: 12px; font-weight: 600; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
 nav .btn.o { border: 1.5px solid var(--bd); color: var(--tx); background: transparent; }
 nav .btn.o:hover { background: var(--pr-light); border-color: var(--pr); color: var(--pr); transform: translateY(-2px); }
 nav .btn.g { background: var(--pr); box-shadow: 0 4px 12px rgba(29,111,232,0.2); }
 nav .btn.g:hover { box-shadow: 0 6px 16px rgba(29,111,232,0.3); transform: translateY(-2px); }
+.nav-sep { width: 1.5px; height: 24px; background: var(--bd); margin: 0 4px; border-radius: 2px; display: inline-block; }
 
-/* Banner */
+/* Hamburger Menu Styles */
+.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; order: 3; color: var(--tx); }
+.menu-toggle svg { width: 28px; height: 28px; }
+.mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card); border: 1px solid var(--bd); border-radius: 16px; margin-top: 10px; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); flex-direction: column; gap: 10px; z-index: 99; }
+.mobile-menu.active { display: flex; }
+
+/* Responsive adjustments for Mobile */
+@media (max-width: 768px) {
+  header .w { padding: 0 15px; }
+  nav { display: none; } /* Hide desktop nav */
+  .menu-toggle { display: block; } /* Show hamburger */
+  .logo { font-size: 20px; }
+  .logo img { height: 40px; }
+  
+  /* Mobile Menu Items */
+  .mobile-menu .btn { width: 100%; text-align: center; justify-content: center; padding: 12px; font-size: 15px; }
+  .mobile-menu .user-info { text-align: center; font-weight: 600; color: var(--mu); padding-bottom: 10px; border-bottom: 1px solid var(--bd); margin-bottom: 5px; }
+  .mobile-menu .nav-sep { display: none; }
+}
+
+/* ==================== Other Styles ==================== */
 .hero-banner-container { width: calc(100% - 60px); max-width: 1400px; margin: 25px auto; border-radius: 20px; overflow: hidden; box-shadow: var(--sh); }
 .hero-banner { width: 100%; height: auto; display: block; }
-
-/* Buttons */
 .btn { border: 0; border-radius: 14px; padding: 10px 22px; font: inherit; font-weight: 600; cursor: pointer; background: var(--pr); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(29,111,232,0.2); }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(29,111,232,0.3); }
 .btn.g { background: var(--gr); box-shadow: 0 4px 12px rgba(18,161,80,0.2); }
@@ -64,8 +84,6 @@ nav .btn.g:hover { box-shadow: 0 6px 16px rgba(29,111,232,0.3); transform: trans
 .btn.o { background: transparent; color: var(--pr); border: 1.5px solid var(--pr); box-shadow: none; }
 .btn.o:hover { background: var(--pr-light); }
 .btn.s { padding: 6px 14px; font-size: 13px; border-radius: 10px; }
-
-/* Cards & Grid */
 .card { background: var(--card); border: 1px solid var(--bd); border-radius: 20px; padding: 24px; box-shadow: var(--sh); transition: all 0.3s ease; position: relative; overflow: hidden; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 @media (max-width: 768px) { .grid-3 { grid-template-columns: 1fr; } }
@@ -76,8 +94,6 @@ a.card:hover { transform: translateY(-6px); box-shadow: var(--sh-hover); border-
 a.card:hover .ic { transform: scale(1.2) rotate(-5deg); }
 a.card::after { content: '←'; position: absolute; left: 20px; bottom: 20px; font-size: 18px; color: var(--pr); opacity: 0; transition: opacity 0.3s, transform 0.3s; transform: translateX(-10px); }
 a.card:hover::after { opacity: 1; transform: translateX(0); }
-
-/* Shared Section (About & Shop) */
 .shared-section { display: flex; align-items: stretch; gap: 40px; background: var(--card); border: 1px solid var(--bd); border-radius: 24px; padding: 40px; margin: 50px 0; box-shadow: var(--sh); position: relative; overflow: hidden; }
 .section-image { flex: 1; max-width: 400px; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; }
 .section-image img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); object-fit: cover; }
@@ -95,8 +111,6 @@ a.card:hover::after { opacity: 1; transform: translateX(0); }
   .section-content p { text-align: center; }
   .section-features { grid-template-columns: 1fr; text-align: right; }
 }
-
-/* Shop Page */
 .shop-hero { text-align: center; padding: 40px 20px; background: var(--card); border-radius: 24px; margin-bottom: 40px; box-shadow: var(--sh); }
 .shop-hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 16px; color: var(--tx); }
 .shop-hero p { color: var(--mu); font-size: 18px; max-width: 600px; margin: 0 auto; }
@@ -111,8 +125,6 @@ a.card:hover::after { opacity: 1; transform: translateX(0); }
 .shop-product-price { font-size: 18px; font-weight: 800; color: var(--pr); margin-bottom: 16px; }
 .shop-buy-btn { background: var(--gr); color: #fff; border-radius: 12px; padding: 10px 20px; font-weight: 600; transition: all 0.3s ease; }
 .shop-buy-btn:hover { background: #0d7a3c; transform: scale(1.02); }
-
-/* Forms */
 label { display: block; font-weight: 600; margin: 16px 0 6px; font-size: 14px; }
 input, select, textarea { width: 100%; padding: 12px 16px; border: 1.5px solid var(--bd); border-radius: 12px; font: inherit; background: var(--bg); color: var(--tx); transition: all 0.2s; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--pr); box-shadow: 0 0 0 3px var(--pr-light); }
@@ -122,8 +134,6 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--p
 .hint { font-size: 12px; color: var(--mu); margin-top: 4px; }
 .chk { display: inline-flex; gap: 6px; align-items: center; margin: 6px 12px 6px 0; font-weight: 400; }
 .chk input { width: auto; }
-
-/* Messages & Tags */
 .msg { padding: 12px 16px; border-radius: 12px; margin: 12px 0; background: var(--pr-light); color: var(--pr); font-weight: 600; font-size: 14px; }
 .msg.e { background: #ffe3e3; color: #9c1a1c; }
 .tag { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--bd); }
@@ -145,8 +155,6 @@ details p { margin: 12px 0 0; color: var(--mu); }
 .profile-card-header img { width: 60px; height: 60px; object-fit: contain; background: var(--bg); border-radius: 12px; padding: 4px; border: 1px solid var(--bd); }
 .profile-card-info b { font-size: 18px; display: block; color: var(--tx); }
 .profile-card-info span { font-size: 13px; color: var(--mu); }
-
-/* ==================== FOOTER ==================== */
 footer { background: var(--footer-bg); color: #a1a1aa; padding: 60px 0 20px; margin-top: 60px; border-top: 4px solid var(--pr); }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 40px; margin-bottom: 40px; align-items: start; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
@@ -172,17 +180,6 @@ footer { background: var(--footer-bg); color: #a1a1aa; padding: 60px 0 20px; mar
 .footer-logo-col p { margin-top: 15px; font-size: 14px; text-align: center; color: #a1a1aa; }
 .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; }
 .footer-bottom .warning { color: #fca5a5; font-size: 12px; background: rgba(229,56,59,0.1); padding: 6px 16px; border-radius: 99px; border: 1px solid rgba(229,56,59,0.2); }
-
-/* خط جداکننده عمودی در هدر */
-.nav-sep {
-  width: 1.5px;
-  height: 24px;
-  background: var(--bd);
-  margin: 0 4px;
-  border-radius: 2px;
-  display: inline-block;
-}
-
 @media print { header, footer, .np { display: none !important; } body { background: #fff; padding-top: 0; } .card { box-shadow: none; border: 0; } }
 </style>
 </head>
@@ -194,9 +191,16 @@ footer { background: var(--footer-bg); color: #a1a1aa; padding: 60px 0 20px; mar
       همراه من
     </a>
     <nav id="nav"></nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="منو">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="w" style="padding:0; display:flex; flex-direction:column; gap:10px;"></div>
   </div>
 </header>
 
+<div id="flash" aria-live="polite"></div>
 <main id="app"></main>
 
 <footer>
@@ -239,8 +243,11 @@ footer { background: var(--footer-bg); color: #a1a1aa; padding: 60px 0 20px; mar
 
 <div id="modal-root"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
+// ==================== تنظیمات API ====================
+const API = 'api.php'; // مسیر فایل api.php روی هاست
+
 // ==================== Config ====================
 const COMMON = [['phone','تلفن شخص','t','emergency','tel'],['ec_name','نام تماس اضطراری','t','public','text'],['ec_phone','شماره تماس اضطراری','t','public','tel']];
 const TYPES = {
@@ -255,87 +262,132 @@ const DIS = ['دیابت','صرع و تشنج','بیماری قلبی','آسم',
 const VL = {public:'عمومی',emergency:'اضطراری',private:'خصوصی'};
 const fieldsOf = t => [...TYPES[t].f, ...COMMON];
 
-// ==================== Database ====================
-const mem = {};
-const load = (k, d) => { try { const v = localStorage.getItem('hm_' + k); return v ? JSON.parse(v) : d; } catch(e) { return k in mem ? mem[k] : d; } };
-const save = (k, v) => { mem[k] = v; try { localStorage.setItem('hm_' + k, JSON.stringify(v)); } catch(e) {} };
+// ==================== State ====================
+let sess = null;
+let profiles = [];
+let logs = {};
+let lang = 'fa';
+let flash = '';
+const app = document.getElementById('app');
+const say = (m, e) => { flash = `<div class="msg ${e ? 'e' : ''}">${esc(m)}</div>`; renderFlash(); };
+const take = () => { const f = flash; flash = ''; renderFlash(); return f; };
+const navigate = path => { location.hash = path; };
 
-let users    = load('users', []);
-let profiles = load('profiles', []);
-let logs     = load('logs', {});
-let orders   = load('orders', []);
-let sess     = load('sess', null);
-let lang     = load('lang', 'fa');
-
-const setUsers    = v => { users = v; save('users', v); };
-const setProfiles = v => { profiles = v; save('profiles', v); };
-const setLogs     = v => { logs = v; save('logs', v); };
-const setOrders   = v => { orders = v; save('orders', v); };
-const setSess     = v => { sess = v; save('sess', v); };
-const setLang     = v => { lang = v; save('lang', v); };
-const me = () => users.find(u => u.email === sess);
+function renderFlash() {
+  const el = document.getElementById('flash');
+  if (el) el.innerHTML = flash;
+}
 
 // ==================== Helpers ====================
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join('');
-const sha = async (s, salt) => {
-  const data = new TextEncoder().encode((salt || '') + ':' + s);
-  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data)), b => b.toString(16).padStart(2, '0')).join('');
-};
-const download = (name, href) => {
-  const a = document.createElement('a');
-  a.href = href; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-};
 
-// ==================== Auth ====================
+// ==================== API Requests ====================
+async function apiPost(action, data = {}) {
+  try {
+    const res = await fetch(API + '?action=' + action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (json && json.error) throw new Error(json.error);
+    return json;
+  } catch (err) {
+    throw new Error(err.message || 'خطای شبکه');
+  }
+}
+
+async function apiGet(action, params = {}) {
+  try {
+    const q = new URLSearchParams({ action, ...params });
+    const res = await fetch(API + '?' + q.toString());
+    const json = await res.json();
+    if (json && json.error) throw new Error(json.error);
+    return json;
+  } catch (err) {
+    throw new Error(err.message || 'خطای شبکه');
+  }
+}
+
+// ==================== Auth (با api.php) ====================
+async function checkSession() {
+  const savedEmail = localStorage.getItem('hm_user_email');
+  if (savedEmail) {
+    sess = savedEmail;
+    await loadUserData();
+  }
+  renderNav();
+  router();
+}
+
+async function loadUserData() {
+  if (!sess) return;
+  try {
+    const data = await apiPost('get_profiles', { email: sess });
+    profiles = Array.isArray(data) ? data : [];
+  } catch (e) { profiles = []; }
+  logs = {};
+}
+
 async function authRegister(name, email, pw) {
   const em = email.trim().toLowerCase();
   if (name.trim().length < 2) throw new Error('نام معتبر وارد کنید.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw new Error('ایمیل معتبر نیست.');
   if (pw.length < 6) throw new Error('رمز حداقل ۶ کاراکتر.');
-  if (users.some(u => u.email === em)) throw new Error('این ایمیل قبلاً ثبت شده.');
-  const salt = rid();
-  const hash = await sha(pw, salt);
-  setUsers([...users, { name: name.trim(), email: em, salt, hash }]);
-  setSess(em);
+
+  await apiPost('register', { name: name.trim(), email: em, password: pw });
+  sess = em;
+  localStorage.setItem('hm_user_email', sess);
+  await loadUserData();
 }
+
 async function authLogin(email, pw) {
   const em = email.trim().toLowerCase();
-  const u = users.find(x => x.email === em);
-  if (!u || u.hash !== await sha(pw, u.salt)) throw new Error('ایمیل یا رمز اشتباه است.');
-  setSess(em);
+  const data = await apiPost('login', { email: em, password: pw });
+  if (!data.success) throw new Error('ایمیل یا رمز اشتباه است.');
+  
+  sess = em;
+  localStorage.setItem('hm_user_email', sess);
+  await loadUserData();
 }
-async function authReset(email, pw) {
-  const em = email.trim().toLowerCase();
-  const u = users.find(x => x.email === em);
-  if (!u) throw new Error('حسابی با این ایمیل نیست.');
-  if (pw.length < 6) throw new Error('رمز حداقل ۶ کاراکتر.');
-  u.salt = rid(); u.hash = await sha(pw, u.salt);
-  setUsers([...users]);
+
+function authLogout() {
+  sess = null;
+  profiles = [];
+  localStorage.removeItem('hm_user_email');
+  navigate('home');
+  router();
 }
 
 // ==================== UI Helpers ====================
-const app = document.getElementById('app');
-let flash = '';
-const say = (m, e) => { flash = `<div class="msg ${e ? 'e' : ''}">${esc(m)}</div>` };
-const take = () => { const f = flash; flash = ''; return f; };
-const navigate = path => { location.hash = path; };
-
 function renderNav() {
-  const u = me();
-  const loggedIn = !!u;
-  
-  document.getElementById('nav').innerHTML = `
-    <a class="btn o s" href="#shop">فروشگاه</a>
-    <a class="btn o s" href="#categories">دسته‌بندی‌ها</a>
-    ${loggedIn
-      ? `<a class="btn o s" href="#dash">داشبورد</a>
-         <button class="btn r s" data-a="out">خروج</button>
-         <span class="nav-sep"></span>
-         <span style="font-weight:600; color: var(--tx); font-size: 14px;">👋 سلام، ${esc(u.name)}</span>`
-      : `<a class="btn o s" href="#login">ورود</a><a class="btn s" href="#register">ثبت‌نام</a>`}
-  `;
+  const desktopNav = document.getElementById('nav');
+  if (desktopNav) {
+    desktopNav.innerHTML = `
+      <a class="btn o s" href="#shop">فروشگاه</a>
+      <a class="btn o s" href="#categories">دسته‌بندی‌ها</a>
+      ${sess
+        ? `<a class="btn o s" href="#dash">داشبورد</a>
+           <button class="btn r s" onclick="authLogout()">خروج</button>
+           <span class="nav-sep"></span>
+           <span style="font-weight:600; color: var(--tx); font-size: 14px;">👋 سلام، ${esc(sess)}</span>`
+        : `<a class="btn o s" href="#login">ورود</a><a class="btn s" href="#register">ثبت‌نام</a>`}
+    `;
+  }
+
+  const mobileNavContent = document.querySelector('#mobile-menu .w');
+  if (mobileNavContent) {
+    mobileNavContent.innerHTML = `
+      ${sess ? `<div class="user-info">👋 سلام، ${esc(sess)}</div>` : ''}
+      <a class="btn o" href="#shop">فروشگاه</a>
+      <a class="btn o" href="#categories">دسته‌بندی‌ها</a>
+      ${sess
+        ? `<a class="btn o" href="#dash">داشبورد</a>
+           <button class="btn r" onclick="authLogout()">خروج</button>`
+        : `<a class="btn o" href="#login">ورود</a><a class="btn g" href="#register">ثبت‌نام</a>`}
+    `;
+  }
 }
 
 async function ask(msg) {
@@ -353,7 +405,7 @@ async function ask(msg) {
 
 // ==================== Views ====================
 const viewHome = () => {
-  const loggedIn = !!me();
+  const loggedIn = !!sess;
   return `
     <div class="hero-banner-container">
       <img src="banner.png" alt="همراه من" class="hero-banner" onerror="this.parentElement.style.display='none'">
@@ -436,7 +488,7 @@ const viewShop = () => {
 };
 
 const viewCategories = () => {
-  const loggedIn = !!me();
+  const loggedIn = !!sess;
   return `
     <div class="w">
       <div style="text-align:center; padding:40px 0 20px"><h1 style="font-size:32px; margin-bottom:10px;">دسته‌بندی پروفایل‌ها</h1><p style="color:var(--mu); margin-bottom:30px">نوع پروفایل مورد نظر خود را انتخاب کنید تا QR اختصاصی آن را بسازید.</p></div>
@@ -464,39 +516,29 @@ const viewAuth = (reg) => `
       <label>رمز عبور</label><input name="pw" type="password" minlength="6" required autocomplete="${reg ? 'new-password' : 'current-password'}">
       <div class="hint">${reg ? 'حداقل ۶ کاراکتر' : ' '}</div><br>
       <button class="btn" style="width:100%">${reg ? 'ایجاد حساب' : 'ورود'}</button>
-      <div style="text-align:center;margin-top:16px;font-size:14px">${reg ? '<a href="#login">حساب دارید؟</a>' : '<a href="#register">ثبت‌نام</a> · <a href="#reset">فراموشی رمز</a>'}</div>
+      <div style="text-align:center;margin-top:16px;font-size:14px">${reg ? '<a href="#login">حساب دارید؟</a>' : '<a href="#register">ثبت‌نام</a>'}</div>
     </form>
   </div>
 `;
 
-const viewReset = () => `
-  <div class="card f">
-    <div style="text-align: center; margin-bottom: 20px;"><img src="logo.png" alt="لوگو" style="height: 80px; width: auto;" onerror="this.style.display='none'"></div>
-    ${take()}
-    <h2 style="margin-top:0;text-align:center">بازیابی رمز عبور</h2>
-    <form id="rst"><label>ایمیل</label><input name="email" type="email" required autocomplete="email"><label>رمز جدید</label><input name="pw" type="password" minlength="6" required autocomplete="new-password"><br><br><button class="btn" style="width:100%">تغییر رمز</button></form>
-  </div>
-`;
-
 const viewDash = () => {
-  const u = me();
-  const ps = profiles.filter(p => p.owner === u.email);
+  const ps = profiles;
   return `
     <div class="w">
       ${take()}
       <div class="row np" style="justify-content:space-between;margin:20px 0">
-        <h2 style="margin:0;text-align:right">سلام ${esc(u.name)} 👋</h2>
-        <div class="row"><button class="btn g" data-a="new">+ پروفایل جدید</button><button class="btn o" data-a="export">پشتیبان‌گیری</button><button class="btn r s" data-a="delacc">حذف حساب</button></div>
+        <h2 style="margin:0;text-align:right">سلام ${esc(sess)} 👋</h2>
+        <div class="row"><button class="btn g" data-a="new">+ پروفایل جدید</button><button class="btn r s" data-a="delacc">حذف حساب</button></div>
       </div>
       ${ps.length ? `<div class="grid">${ps.map(p => `
         <div class="card" style="padding: 20px;">
           <div class="profile-card-header">
             <img src="logo.png" alt="لوگو" onerror="this.style.display='none'">
             <div class="profile-card-info"><b>${esc(p.name)}</b><span>${TYPES[p.type].ico} ${TYPES[p.type].label}</span></div>
-            <span class="tag ${p.active ? 'ok' : 'off'}" style="margin-right:auto;">${p.active ? 'فعال' : 'غیرفعال'}</span>
+            <span class="tag ${p.active == 1 ? 'ok' : 'off'}" style="margin-right:auto;">${p.active == 1 ? 'فعال' : 'غیرفعال'}</span>
           </div>
           <div style="color:var(--mu);font-size:13px; margin-bottom: 16px;">تعداد اسکن: <b>${logs[p.token] || 0}</b></div>
-          <div class="row"><a class="btn s" href="#qr-${p.id}">مشاهده QR</a><a class="btn o s" href="#edit-${p.id}">ویرایش</a><button class="btn o s" data-a="tog" data-id="${p.id}">${p.active ? 'غیرفعال' : 'فعال'}</button><button class="btn r s" data-a="del" data-id="${p.id}">حذف</button></div>
+          <div class="row"><a class="btn s" href="#qr-${p.id}">مشاهده QR</a><a class="btn o s" href="#edit-${p.id}">ویرایش</a><button class="btn o s" data-a="tog" data-id="${p.id}">${p.active == 1 ? 'غیرفعال' : 'فعال'}</button><button class="btn r s" data-a="del" data-id="${p.id}">حذف</button></div>
         </div>
       `).join('')}</div>` : '<div class="card" style="text-align:center;padding:40px">هنوز پروفایلی نساخته‌اید.</div>'}
     </div>
@@ -512,7 +554,14 @@ const viewPickType = () => `
 
 const viewForm = (type, p) => {
   const d = p || { fields: {}, vis: {}, diseases: [], name: '', type };
-  const diseases = d.diseases || [];
+  let parsedFields = d.fields;
+  if (typeof parsedFields === 'string') try { parsedFields = JSON.parse(parsedFields); } catch(e) { parsedFields = {}; }
+  let parsedVis = d.vis;
+  if (typeof parsedVis === 'string') try { parsedVis = JSON.parse(parsedVis); } catch(e) { parsedVis = {}; }
+  let parsedDiseases = d.diseases;
+  if (typeof parsedDiseases === 'string') try { parsedDiseases = JSON.parse(parsedDiseases); } catch(e) { parsedDiseases = []; }
+
+  const diseases = Array.isArray(parsedDiseases) ? parsedDiseases : [];
   return `
     <div class="card f" style="max-width:640px">
       <div style="text-align: center; margin-bottom: 20px;"><img src="logo.png" alt="لوگو" style="height: 60px; width: auto;" onerror="this.style.display='none'"></div>
@@ -522,7 +571,7 @@ const viewForm = (type, p) => {
         <label>نام *</label><input name="name" required value="${esc(d.name)}">
         ${type === 'person' ? `<label>بیماری‌ها (چندانتخابی)</label><div>${DIS.map(x => `<label class="chk"><input type="checkbox" name="dis" value="${esc(x)}" ${diseases.includes(x) ? 'checked' : ''}>${x}</label>`).join('')}</div><label>بیماری سفارشی (با ویرگول جدا کنید)</label><input name="custom" value="${esc(diseases.filter(x => !DIS.includes(x)).join('، '))}">` : ''}
         ${fieldsOf(type).map(([k, l, kind, v, mode]) => {
-          const val = d.fields[k] ?? '', vv = d.vis[k] || v;
+          const val = parsedFields[k] ?? '', vv = parsedVis[k] || v;
           const inp = kind === 'a' ? `<textarea name="f_${k}" rows="2">${esc(val)}</textarea>` : `<input name="f_${k}" type="${kind === 'd' ? 'date' : 'text'}" ${mode === 'tel' ? 'inputmode="tel"' : ''} value="${esc(val)}">`;
           return `<label>${l}</label><div class="row"><div style="flex:1;min-width:160px">${inp}</div><select class="vis" name="v_${k}">${Object.entries(VL).map(([a, b]) => `<option value="${a}" ${vv === a ? 'selected' : ''}>${b}</option>`).join('')}</select></div>`;
         }).join('')}
@@ -534,48 +583,51 @@ const viewForm = (type, p) => {
 
 let curQR = null;
 const viewQR = (p) => {
-  const base = load('base', location.href.split('#')[0]);
   return `
     <div class="card f qr">
       <div style="text-align: center; margin-bottom: 10px;"><img src="logo.png" alt="لوگو" style="height: 50px; width: auto;" onerror="this.style.display='none'"></div>
       ${take()}
       <h2 style="margin-top:0">QR ${esc(p.name)}</h2>
-      <canvas id="cv"></canvas>
-      <div id="url" style="direction:ltr;font-size:12px;color:var(--mu);word-break:break-all;margin-bottom:20px"></div>
-      <div class="row np" style="justify-content:center;margin-bottom:20px"><button class="btn s" data-a="png">دانلود PNG</button><button class="btn s" data-a="svg">دانلود SVG</button><button class="btn s g" data-a="print">چاپ کارت</button><a class="btn o s" href="#scan-${p.token}">پیش‌نمایش</a></div>
-      <div class="np" style="text-align:right;background:var(--bg);padding:16px;border-radius:12px"><label style="margin-top:0">آدرس پایه سایت (برای QR)</label><div class="row"><input id="base" style="flex:1;direction:ltr" value="${esc(base)}"><button class="btn s" data-a="base">اعمال</button></div></div>
+      <div id="cv" style="display:flex; justify-content:center;"></div>
+      <div id="url" style="direction:ltr;font-size:12px;color:var(--mu);word-break:break-all;margin-bottom:20px;margin-top:10px;"></div>
+      <div class="row np" style="justify-content:center;margin-bottom:20px"><button class="btn s" data-a="png">دانلود PNG</button><button class="btn s g" data-a="print">چاپ کارت</button><a class="btn o s" href="#scan-${p.token}">پیش‌نمایش</a></div>
     </div>
   `;
 };
 
 const drawQR = (p) => {
   curQR = p;
-  const url = load('base', location.href.split('#')[0]) + '#scan-' + p.token;
+  const url = location.href.split('#')[0] + '#scan-' + p.token;
   const urlEl = document.getElementById('url');
   if (urlEl) urlEl.textContent = url;
+  const holder = document.getElementById('cv');
+  if (!holder) return;
+  holder.innerHTML = ''; 
   try {
-    const q = qrcode(0, 'M'); q.addData(url); q.make();
-    const n = q.getModuleCount(), s = 8, c = document.getElementById('cv');
-    if (!c) return;
-    c.width = c.height = (n + 2) * s;
-    const x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-    x.fillStyle = '#10243e';
-    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect((k + 1) * s, (r + 1) * s, s, s);
-  } catch (e) {}
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    holder.innerHTML = qr.createImgTag(6, 8);
+  } catch (e) { console.error('QR error:', e); }
 };
 
 const viewScan = (p) => {
   const T = { fa: ['ضروری', 'تماس اضطراری', 'نمایش اطلاعات اضطراری', 'QR غیرفعال است', 'QR یافت نشد'], en: ['Emergency info', 'Call emergency contact', 'Show emergency details', 'This QR is disabled', 'QR not found'] }[lang];
   if (!p) return `<div class="card f"><div class="alert"><img src="logo.png" onerror="this.style.display='none'">${T[4]}</div></div>`;
-  if (!p.active) return `<div class="card f"><div class="alert"><img src="logo.png" onerror="this.style.display='none'">${T[3]}</div></div>`;
+  if (p.active == 0) return `<div class="card f"><div class="alert"><img src="logo.png" onerror="this.style.display='none'">${T[3]}</div></div>`;
   
-  if (!window._scanned) window._scanned = new Set();
-  if (!window._scanned.has(p.token)) { setLogs({ ...logs, [p.token]: (logs[p.token] || 0) + 1 }); window._scanned.add(p.token); }
+  apiPost('increment_scan', { token: p.token }).catch(()=>{});
 
-  const rows = vis => fieldsOf(p.type).filter(([k]) => (p.vis[k] || 'private') === vis && p.fields[k]).map(([k, l]) => `<div class="kv"><b>${l}</b><span>${esc(p.fields[k])}</span></div>`).join('');
-  const dis = (p.diseases && p.diseases.length) ? `<div class="kv"><b>بیماری‌ها</b><span>${p.diseases.map(esc).join('، ')}</span></div>` : '';
-  const tel = p.fields.ec_phone || p.fields.phone;
+  let parsedFields = p.fields;
+  if (typeof parsedFields === 'string') try { parsedFields = JSON.parse(parsedFields); } catch(e) { parsedFields = {}; }
+  let parsedVis = p.vis;
+  if (typeof parsedVis === 'string') try { parsedVis = JSON.parse(parsedVis); } catch(e) { parsedVis = {}; }
+  let parsedDiseases = p.diseases;
+  if (typeof parsedDiseases === 'string') try { parsedDiseases = JSON.parse(parsedDiseases); } catch(e) { parsedDiseases = []; }
+
+  const rows = vis => fieldsOf(p.type).filter(([k]) => (parsedVis[k] || 'private') === vis && parsedFields[k]).map(([k, l]) => `<div class="kv"><b>${l}</b><span>${esc(parsedFields[k])}</span></div>`).join('');
+  const dis = (parsedDiseases && parsedDiseases.length) ? `<div class="kv"><b>بیماری‌ها</b><span>${parsedDiseases.map(esc).join('، ')}</span></div>` : '';
+  const tel = parsedFields.ec_phone || parsedFields.phone;
 
   return `
     <div class="f">
@@ -594,23 +646,45 @@ const viewScan = (p) => {
 };
 
 // ==================== Router ====================
-function router() {
+async function router() {
   const h = location.hash.slice(1) || 'home';
   renderNav();
-  const requireAuth = () => { if (!me()) { navigate('login'); return true; } return false; };
-
+  
   if (h === 'home') app.innerHTML = viewHome();
   else if (h === 'shop') app.innerHTML = viewShop();
   else if (h === 'categories') app.innerHTML = viewCategories();
   else if (h === 'login') app.innerHTML = viewAuth(0);
   else if (h === 'register') app.innerHTML = viewAuth(1);
-  else if (h === 'reset') app.innerHTML = viewReset();
-  else if (h === 'dash') { if (requireAuth()) return; app.innerHTML = viewDash(); }
-  else if (h === 'new') { if (requireAuth()) return; app.innerHTML = viewPickType(); }
-  else if (h.startsWith('new-')) { if (requireAuth()) return; const type = h.replace('new-', ''); if (TYPES[type]) app.innerHTML = viewForm(type); else navigate('new'); }
-  else if (h.startsWith('edit-')) { if (requireAuth()) return; const id = h.replace('edit-', ''); const p = profiles.find(x => x.id === id && x.owner === sess); app.innerHTML = p ? viewForm(p.type, p) : '<div class="card">یافت نشد</div>'; }
-  else if (h.startsWith('qr-')) { if (requireAuth()) return; const id = h.replace('qr-', ''); const p = profiles.find(x => x.id === id && x.owner === sess); if (p) { app.innerHTML = viewQR(p); drawQR(p); } else app.innerHTML = '<div class="card">یافت نشد</div>'; }
-  else if (h.startsWith('scan-')) { const token = h.replace('scan-', ''); app.innerHTML = viewScan(profiles.find(x => x.token === token)); }
+  else if (h === 'dash') { if (!sess) { navigate('login'); return; } app.innerHTML = viewDash(); }
+  else if (h === 'new') { if (!sess) { navigate('login'); return; } app.innerHTML = viewPickType(); }
+  else if (h.startsWith('new-')) {
+    if (!sess) { navigate('login'); return; }
+    const type = h.replace('new-', '');
+    if (TYPES[type]) app.innerHTML = viewForm(type);
+    else navigate('new');
+  }
+  else if (h.startsWith('edit-')) {
+    if (!sess) { navigate('login'); return; }
+    const id = h.replace('edit-', '');
+    const p = profiles.find(x => x.id === id);
+    app.innerHTML = p ? viewForm(p.type, p) : '<div class="card">یافت نشد</div>';
+  }
+  else if (h.startsWith('qr-')) {
+    if (!sess) { navigate('login'); return; }
+    const id = h.replace('qr-', '');
+    const p = profiles.find(x => x.id === id);
+    if (p) { app.innerHTML = viewQR(p); setTimeout(()=>drawQR(p), 50); }
+    else app.innerHTML = '<div class="card">یافت نشد</div>';
+  }
+  else if (h.startsWith('scan-')) {
+    const token = h.replace('scan-', '');
+    try {
+      const p = await apiPost('get_profile_by_token', { token });
+      app.innerHTML = viewScan(p);
+    } catch(e) {
+      app.innerHTML = viewScan(null);
+    }
+  }
   else app.innerHTML = viewHome();
   scrollTo(0, 0);
 }
@@ -622,23 +696,39 @@ document.addEventListener('click', async e => {
   const a = b.dataset.a, id = b.dataset.id;
 
   if (a === 'new') navigate('new');
-  if (a === 'out') { setSess(null); say('خارج شدید.'); navigate('home'); router(); }
-  if (a === 'tog') { const p = profiles.find(x => x.id === id); if (p) { p.active = !p.active; setProfiles([...profiles]); router(); } }
-  if (a === 'del') { if (await ask('این پروفایل و QR آن حذف شود؟')) { setProfiles(profiles.filter(x => x.id !== id)); say('پروفایل حذف شد.'); router(); } }
-  if (a === 'delacc') { if (await ask('حساب و همه پروفایل‌ها برای همیشه حذف شود؟')) { setProfiles(profiles.filter(x => x.owner !== sess)); setUsers(users.filter(x => x.email !== sess)); setSess(null); navigate('home'); router(); } }
-  if (a === 'export') { const u = me(); const data = JSON.stringify({ user: { name: u.name, email: u.email }, profiles: profiles.filter(p => p.owner === sess) }, null, 2); download('hamrahman-backup.json', 'data:application/json;charset=utf-8,' + encodeURIComponent(data)); }
+  if (a === 'tog') {
+    const p = profiles.find(x => x.id === id);
+    if (p) {
+      await apiPost('toggle_profile', { id, active: p.active == 1 ? 0 : 1 });
+      await loadUserData(); router();
+    }
+  }
+  if (a === 'del') {
+    if (await ask('این پروفایل و QR آن حذف شود؟')) {
+      await apiPost('delete_profile', { id });
+      await loadUserData(); router();
+    }
+  }
+  if (a === 'delacc') {
+    if (await ask('حساب و همه پروفایل‌ها برای همیشه حذف شود؟')) {
+      for (let p of profiles) {
+        await apiPost('delete_profile', { id: p.id });
+      }
+      await apiPost('delete_user', { email: sess });
+      authLogout();
+    }
+  }
   
-  if (a === 'png' && curQR) download('qr-' + curQR.token + '.png', document.getElementById('cv').toDataURL('image/png'));
-  if (a === 'svg' && curQR) {
-    const q = qrcode(0, 'M'); q.addData(document.getElementById('url').textContent); q.make();
-    const n = q.getModuleCount(); let d = '';
-    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) d += `M${k + 1} ${r + 1}h1v1h-1z`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 2} ${n + 2}"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#10243e"/></svg>`;
-    download('qr-' + curQR.token + '.svg', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+  if (a === 'png' && curQR) {
+    const img = document.querySelector('#cv img');
+    if (!img) return;
+    const a2 = document.createElement('a');
+    a2.href = img.src;
+    a2.download = 'qr-' + curQR.token + '.png';
+    a2.click();
   }
   if (a === 'print') print();
-  if (a === 'base' && curQR) { save('base', document.getElementById('base').value.trim()); drawQR(curQR); }
-  if (a === 'lang') { setLang(lang === 'fa' ? 'en' : 'fa'); router(); }
+  if (a === 'lang') { lang = lang === 'fa' ? 'en' : 'fa'; router(); }
   if (a === 'emg') document.getElementById('emg').hidden = false;
 });
 
@@ -646,29 +736,55 @@ document.addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, d = new FormData(f);
   try {
-    if (f.id === 'reg') { await authRegister(d.get('name'), d.get('email'), d.get('pw')); say('حساب ساخته شد 🎉'); navigate('dash'); router(); }
-    if (f.id === 'log') { await authLogin(d.get('email'), d.get('pw')); navigate('dash'); router(); }
-    if (f.id === 'rst') { await authReset(d.get('email'), d.get('pw')); say('رمز تغییر کرد؛ وارد شوید.'); navigate('login'); router(); }
+    if (f.id === 'reg') {
+      await authRegister(d.get('name'), d.get('email'), d.get('pw'));
+      say('حساب ساخته شد 🎉'); navigate('dash'); router();
+    }
+    if (f.id === 'log') {
+      await authLogin(d.get('email'), d.get('pw'));
+      navigate('dash'); router();
+    }
     if (f.id === 'pf') {
       const type = f.dataset.type, fields = {}, vis = {};
-      fieldsOf(type).forEach(([k, , kind]) => { fields[k] = (d.get('f_' + k) || '').trim(); vis[k] = d.get('v_' + k); });
+      fieldsOf(type).forEach(([k]) => { fields[k] = (d.get('f_' + k) || '').trim(); vis[k] = d.get('v_' + k); });
       const diseases = [...d.getAll('dis'), ...((d.get('custom') || '').split(/[,،]/).map(s => s.trim()).filter(Boolean))];
       const nameVal = (d.get('name') || '').trim();
       if (!nameVal) throw new Error('نام الزامی است.');
-      if (f.dataset.id) { const p = profiles.find(x => x.id === f.dataset.id); if (p) Object.assign(p, { name: nameVal, fields, vis, diseases, updated: Date.now() }); }
-      else { profiles.push({ id: rid(), token: rid(), owner: sess, type, name: nameVal, fields, vis, diseases, active: true, created: Date.now() }); }
-      setProfiles([...profiles]); say('پروفایل ذخیره شد ✅'); navigate('dash'); router();
+
+      if (f.dataset.id) {
+        await apiPost('update_profile', { id: f.dataset.id, name: nameVal, fields, vis, diseases });
+      } else {
+        await apiPost('save_profile', { 
+          id: rid(), token: rid(), owner_email: sess, type, name: nameVal, fields, vis, diseases 
+        });
+      }
+      await loadUserData(); say('پروفایل ذخیره شد ✅'); navigate('dash'); router();
     }
-  } catch (err) { say(err.message, 1); const msgBox = document.createElement('div'); msgBox.innerHTML = take(); f.prepend(msgBox); }
+  } catch (err) {
+    say(err.message, 1);
+    router();
+  }
 });
 
+// ==================== Mobile Menu Logic ====================
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+
+if (menuToggle && mobileMenu) {
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('active');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!menuToggle.contains(e.target) && !mobileMenu.contains(e.target)) {
+      mobileMenu.classList.remove('active');
+    }
+  });
+}
+
+// ==================== Initialization ====================
 addEventListener('hashchange', router);
-router();
-
-window.addEventListener('scroll', () => {
-  const header = document.querySelector('header');
-  if (window.scrollY > 20) { header.classList.add('scrolled'); } else { header.classList.remove('scrolled'); }
-});
+checkSession();
 </script>
 </body>
 </html>

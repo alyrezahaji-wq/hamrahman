@@ -1,15 +1,17 @@
 <?php
 // ==================== تنظیمات دیتابیس ====================
 $host = 'localhost';
-$dbname = 'نام_دیتابیس_شما';   // مثال: qvjaartk_hamrahman
-$username = 'نام_کاربری_شما';  // مثال: qvjaartk_hamrahman_user
-$password = 'رمز_عبور_دیتابیس'; // رمزی که در cPanel ساختی
+$dbname = 'qvjaartk_hamrahman_db';
+$username = 'qvjaartk_hamrahman1';
+$password = 'Alireza1342';
 
+// هدرهای CORS و JSON
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
+// اتصال به دیتابیس
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -18,9 +20,10 @@ try {
     exit;
 }
 
-$input = json_decode(file_get_contents('php://input'), true);
+$input = json_decode(file_get_contents('php://input'), true) ?? [];
 $action = $_GET['action'] ?? '';
 
+// تابع هش کردن رمز عبور
 function hashPassword($password, $salt) {
     return hash('sha256', $salt . ':' . $password);
 }
@@ -64,12 +67,35 @@ if ($action === 'login') {
     }
 }
 
-// ==================== دریافت پروفایل‌ها ====================
+// ==================== دریافت پروفایل‌های یک کاربر ====================
 if ($action === 'get_profiles') {
     $email = $input['email'] ?? '';
     $stmt = $pdo->prepare("SELECT * FROM profiles WHERE owner_email = ?");
     $stmt->execute([$email]);
+    echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+}
+
+// ==================== دریافت همه پروفایل‌ها (برای ادمین) ====================
+if ($action === 'get_profiles_all') {
+    $stmt = $pdo->query("SELECT * FROM profiles");
     $profiles = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    // اطمینان از اینکه فیلدهای JSON به درستی برگردانده شوند
+    foreach ($profiles as &$p) {
+        if (isset($p['fields']) && is_string($p['fields'])) {
+            $decoded = json_decode($p['fields'], true);
+            if ($decoded !== null) $p['fields'] = $decoded;
+        }
+        if (isset($p['vis']) && is_string($p['vis'])) {
+            $decoded = json_decode($p['vis'], true);
+            if ($decoded !== null) $p['vis'] = $decoded;
+        }
+        if (isset($p['diseases']) && is_string($p['diseases'])) {
+            $decoded = json_decode($p['diseases'], true);
+            if ($decoded !== null) $p['diseases'] = $decoded;
+        }
+    }
+    
     echo json_encode($profiles);
 }
 
@@ -83,9 +109,10 @@ if ($action === 'save_profile') {
     $fields = json_encode($input['fields'] ?? []);
     $vis = json_encode($input['vis'] ?? []);
     $diseases = json_encode($input['diseases'] ?? []);
+    $active = 1;
     
-    $stmt = $pdo->prepare("INSERT INTO profiles (id, token, owner_email, type, name, fields, vis, diseases) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-    $stmt->execute([$id, $token, $owner, $type, $name, $fields, $vis, $diseases]);
+    $stmt = $pdo->prepare("INSERT INTO profiles (id, token, owner_email, type, name, fields, vis, diseases, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $stmt->execute([$id, $token, $owner, $type, $name, $fields, $vis, $diseases, $active]);
     echo json_encode(['success' => true, 'id' => $id, 'token' => $token]);
 }
 
@@ -121,15 +148,24 @@ if ($action === 'toggle_profile') {
 
 // ==================== دریافت پروفایل با توکن (برای اسکن) ====================
 if ($action === 'get_profile_by_token') {
-    $token = $input['token'] ?? '';
+    $token = $input['token'] ?? $_GET['token'] ?? '';
     $stmt = $pdo->prepare("SELECT * FROM profiles WHERE token = ?");
     $stmt->execute([$token]);
     $profile = $stmt->fetch(PDO::FETCH_ASSOC);
     
     if ($profile) {
-        $profile['fields'] = json_decode($profile['fields'], true);
-        $profile['vis'] = json_decode($profile['vis'], true);
-        $profile['diseases'] = json_decode($profile['diseases'], true);
+        if (isset($profile['fields']) && is_string($profile['fields'])) {
+            $decoded = json_decode($profile['fields'], true);
+            if ($decoded !== null) $profile['fields'] = $decoded;
+        }
+        if (isset($profile['vis']) && is_string($profile['vis'])) {
+            $decoded = json_decode($profile['vis'], true);
+            if ($decoded !== null) $profile['vis'] = $decoded;
+        }
+        if (isset($profile['diseases']) && is_string($profile['diseases'])) {
+            $decoded = json_decode($profile['diseases'], true);
+            if ($decoded !== null) $profile['diseases'] = $decoded;
+        }
     }
     echo json_encode($profile);
 }
@@ -146,11 +182,39 @@ if ($action === 'increment_scan') {
 if ($action === 'place_order') {
     $id = 'ORD-' . rand(1000, 9999);
     $stmt = $pdo->prepare("INSERT INTO orders (id, customer_email, customer_name, product_name, linked_profile_id, linked_profile_name, linked_profile_token) VALUES (?, ?, ?, ?, ?, ?, ?)");
-    $stmt->execute([$id, $input['customer_email'], $input['customer_name'], $input['product_name'], $input['linked_profile_id'], $input['linked_profile_name'], $input['linked_profile_token']]);
+    $stmt->execute([
+        $id, 
+        $input['customer_email'] ?? '', 
+        $input['customer_name'] ?? '', 
+        $input['product_name'] ?? '', 
+        $input['linked_profile_id'] ?? '', 
+        $input['linked_profile_name'] ?? '', 
+        $input['linked_profile_token'] ?? ''
+    ]);
     echo json_encode(['success' => true]);
 }
 
-// ==================== حذف حساب کاربری ====================
+// ==================== دریافت لیست کاربران (ادمین) ====================
+if ($action === 'get_users') {
+    $stmt = $pdo->query("SELECT id, name, email FROM users");
+    echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+}
+
+// ==================== دریافت لیست سفارش‌ها (ادمین) ====================
+if ($action === 'get_orders') {
+    $stmt = $pdo->query("SELECT * FROM orders ORDER BY id DESC");
+    echo json_encode($stmt->fetchAll(PDO::FETCH_ASSOC));
+}
+
+// ==================== تکمیل سفارش (ادمین) ====================
+if ($action === 'complete_order') {
+    $id = $input['id'] ?? '';
+    $stmt = $pdo->prepare("UPDATE orders SET status='done' WHERE id=?");
+    $stmt->execute([$id]);
+    echo json_encode(['success' => true]);
+}
+
+// ==================== حذف کاربر (ادمین) ====================
 if ($action === 'delete_user') {
     $email = $input['email'] ?? '';
     $stmt = $pdo->prepare("DELETE FROM users WHERE email = ?");
