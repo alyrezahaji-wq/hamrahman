@@ -264,6 +264,7 @@ const fieldsOf = t => [...TYPES[t].f, ...COMMON];
 
 // ==================== State ====================
 let sess = null;
+let userName = ''; // برای نمایش نام به جای ایمیل
 let profiles = [];
 let logs = {};
 let lang = 'fa';
@@ -313,8 +314,10 @@ async function apiGet(action, params = {}) {
 // ==================== Auth (با api.php) ====================
 async function checkSession() {
   const savedEmail = localStorage.getItem('hm_user_email');
+  const savedName = localStorage.getItem('hm_user_name');
   if (savedEmail) {
     sess = savedEmail;
+    userName = savedName || savedEmail;
     await loadUserData();
   }
   renderNav();
@@ -327,18 +330,28 @@ async function loadUserData() {
     const data = await apiPost('get_profiles', { email: sess });
     profiles = Array.isArray(data) ? data : [];
   } catch (e) { profiles = []; }
-  logs = {};
+
+  // دریافت تعداد اسکن‌ها
+  try {
+    const scansData = await apiGet('get_scans');
+    logs = (typeof scansData === 'object' && scansData !== null) ? scansData : {};
+  } catch (e) {
+    logs = {};
+  }
 }
 
 async function authRegister(name, email, pw) {
   const em = email.trim().toLowerCase();
-  if (name.trim().length < 2) throw new Error('نام معتبر وارد کنید.');
+  const nm = name.trim();
+  if (nm.length < 2) throw new Error('نام معتبر وارد کنید.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw new Error('ایمیل معتبر نیست.');
   if (pw.length < 6) throw new Error('رمز حداقل ۶ کاراکتر.');
 
-  await apiPost('register', { name: name.trim(), email: em, password: pw });
+  await apiPost('register', { name: nm, email: em, password: pw });
   sess = em;
+  userName = nm;
   localStorage.setItem('hm_user_email', sess);
+  localStorage.setItem('hm_user_name', userName);
   await loadUserData();
 }
 
@@ -348,20 +361,26 @@ async function authLogin(email, pw) {
   if (!data.success) throw new Error('ایمیل یا رمز اشتباه است.');
   
   sess = em;
+  userName = data.name || em;
   localStorage.setItem('hm_user_email', sess);
+  localStorage.setItem('hm_user_name', userName);
   await loadUserData();
 }
 
 function authLogout() {
   sess = null;
+  userName = '';
   profiles = [];
   localStorage.removeItem('hm_user_email');
+  localStorage.removeItem('hm_user_name');
   navigate('home');
   router();
 }
 
 // ==================== UI Helpers ====================
 function renderNav() {
+  const displayName = userName || sess || '';
+  
   const desktopNav = document.getElementById('nav');
   if (desktopNav) {
     desktopNav.innerHTML = `
@@ -371,7 +390,7 @@ function renderNav() {
         ? `<a class="btn o s" href="#dash">داشبورد</a>
            <button class="btn r s" onclick="authLogout()">خروج</button>
            <span class="nav-sep"></span>
-           <span style="font-weight:600; color: var(--tx); font-size: 14px;">👋 سلام، ${esc(sess)}</span>`
+           <span style="font-weight:600; color: var(--tx); font-size: 14px;">👋 سلام، ${esc(displayName)}</span>`
         : `<a class="btn o s" href="#login">ورود</a><a class="btn s" href="#register">ثبت‌نام</a>`}
     `;
   }
@@ -379,7 +398,7 @@ function renderNav() {
   const mobileNavContent = document.querySelector('#mobile-menu .w');
   if (mobileNavContent) {
     mobileNavContent.innerHTML = `
-      ${sess ? `<div class="user-info">👋 سلام، ${esc(sess)}</div>` : ''}
+      ${sess ? `<div class="user-info">👋 سلام، ${esc(displayName)}</div>` : ''}
       <a class="btn o" href="#shop">فروشگاه</a>
       <a class="btn o" href="#categories">دسته‌بندی‌ها</a>
       ${sess
@@ -479,7 +498,7 @@ const viewShop = () => {
             <h3 class="shop-product-title">${p.title}</h3>
             <p class="shop-product-desc">${p.desc}</p>
             <div class="shop-product-price">${p.price}</div>
-            <a href="product.html?id=${p.id}&email=${sess || ''}" class="shop-buy-btn">مشاهده و خرید</a>
+            <a href="product.html?id=${p.id}&email=${sess || ''}&v=3" class="shop-buy-btn">مشاهده و خرید</a>
           </div>
         `).join('')}
       </div>
@@ -527,7 +546,7 @@ const viewDash = () => {
     <div class="w">
       ${take()}
       <div class="row np" style="justify-content:space-between;margin:20px 0">
-        <h2 style="margin:0;text-align:right">سلام ${esc(sess)} 👋</h2>
+        <h2 style="margin:0;text-align:right">سلام ${esc(userName || sess)} 👋</h2>
         <div class="row"><button class="btn g" data-a="new">+ پروفایل جدید</button><button class="btn r s" data-a="delacc">حذف حساب</button></div>
       </div>
       ${ps.length ? `<div class="grid">${ps.map(p => `
@@ -572,7 +591,12 @@ const viewForm = (type, p) => {
         ${type === 'person' ? `<label>بیماری‌ها (چندانتخابی)</label><div>${DIS.map(x => `<label class="chk"><input type="checkbox" name="dis" value="${esc(x)}" ${diseases.includes(x) ? 'checked' : ''}>${x}</label>`).join('')}</div><label>بیماری سفارشی (با ویرگول جدا کنید)</label><input name="custom" value="${esc(diseases.filter(x => !DIS.includes(x)).join('، '))}">` : ''}
         ${fieldsOf(type).map(([k, l, kind, v, mode]) => {
           const val = parsedFields[k] ?? '', vv = parsedVis[k] || v;
-          const inp = kind === 'a' ? `<textarea name="f_${k}" rows="2">${esc(val)}</textarea>` : `<input name="f_${k}" type="${kind === 'd' ? 'date' : 'text'}" ${mode === 'tel' ? 'inputmode="tel"' : ''} value="${esc(val)}">`;
+          const isTel = (k === 'phone' || k === 'ec_phone');
+          const inp = kind === 'a'
+            ? `<textarea name="f_${k}" rows="2">${esc(val)}</textarea>`
+            : isTel
+              ? `<input name="f_${k}" type="tel" inputmode="numeric" maxlength="11" pattern="\\d{11}" placeholder="۰۹xxxxxxxxx" value="${esc(val)}" oninput="this.value=this.value.replace(/[^0-9]/g,'')">`
+              : `<input name="f_${k}" type="${kind === 'd' ? 'date' : 'text'}" ${mode === 'tel' ? 'inputmode="tel"' : ''} value="${esc(val)}">`;
           return `<label>${l}</label><div class="row"><div style="flex:1;min-width:160px">${inp}</div><select class="vis" name="v_${k}">${Object.entries(VL).map(([a, b]) => `<option value="${a}" ${vv === a ? 'selected' : ''}>${b}</option>`).join('')}</select></div>`;
         }).join('')}
         <br><div class="row" style="margin-top:20px"><button class="btn g" style="flex:1">ذخیره اطلاعات</button><a class="btn o" href="#dash" style="flex:1">انصراف</a></div>
@@ -750,6 +774,15 @@ document.addEventListener('submit', async e => {
       const diseases = [...d.getAll('dis'), ...((d.get('custom') || '').split(/[,،]/).map(s => s.trim()).filter(Boolean))];
       const nameVal = (d.get('name') || '').trim();
       if (!nameVal) throw new Error('نام الزامی است.');
+
+      // اعتبارسنجی شماره موبایل
+      const phoneRegex = /^09\d{9}$/;
+      if (fields.phone && !phoneRegex.test(fields.phone)) {
+        throw new Error('شماره موبایل شخص باید ۱۱ رقم و با ۰۹ شروع شود.');
+      }
+      if (fields.ec_phone && !phoneRegex.test(fields.ec_phone)) {
+        throw new Error('شماره تماس اضطراری باید ۱۱ رقم و با ۰۹ شروع شود.');
+      }
 
       if (f.dataset.id) {
         await apiPost('update_profile', { id: f.dataset.id, name: nameVal, fields, vis, diseases });

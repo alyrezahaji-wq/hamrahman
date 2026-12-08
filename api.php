@@ -28,6 +28,11 @@ function hashPassword($password, $salt) {
     return hash('sha256', $salt . ':' . $password);
 }
 
+// تابع اعتبارسنجی شماره موبایل
+function isValidMobile($num) {
+    return preg_match('/^09\d{9}$/', $num);
+}
+
 // ==================== ثبت‌نام ====================
 if ($action === 'register') {
     $name = $input['name'] ?? '';
@@ -80,7 +85,6 @@ if ($action === 'get_profiles_all') {
     $stmt = $pdo->query("SELECT * FROM profiles");
     $profiles = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
-    // اطمینان از اینکه فیلدهای JSON به درستی برگردانده شوند
     foreach ($profiles as &$p) {
         if (isset($p['fields']) && is_string($p['fields'])) {
             $decoded = json_decode($p['fields'], true);
@@ -106,7 +110,21 @@ if ($action === 'save_profile') {
     $owner = $input['owner_email'] ?? '';
     $type = $input['type'] ?? '';
     $name = $input['name'] ?? '';
-    $fields = json_encode($input['fields'] ?? []);
+    
+    $fieldsArr = $input['fields'] ?? [];
+    // اعتبارسنجی شماره موبایل
+    $phone = $fieldsArr['phone'] ?? '';
+    $ecPhone = $fieldsArr['ec_phone'] ?? '';
+    if ($phone && !isValidMobile($phone)) {
+        echo json_encode(['error' => 'شماره موبایل شخص باید ۱۱ رقم و با ۰۹ شروع شود.']);
+        exit;
+    }
+    if ($ecPhone && !isValidMobile($ecPhone)) {
+        echo json_encode(['error' => 'شماره تماس اضطراری باید ۱۱ رقم و با ۰۹ شروع شود.']);
+        exit;
+    }
+
+    $fields = json_encode($fieldsArr);
     $vis = json_encode($input['vis'] ?? []);
     $diseases = json_encode($input['diseases'] ?? []);
     $active = 1;
@@ -120,7 +138,21 @@ if ($action === 'save_profile') {
 if ($action === 'update_profile') {
     $id = $input['id'] ?? '';
     $name = $input['name'] ?? '';
-    $fields = json_encode($input['fields'] ?? []);
+    
+    $fieldsArr = $input['fields'] ?? [];
+    // اعتبارسنجی شماره موبایل
+    $phone = $fieldsArr['phone'] ?? '';
+    $ecPhone = $fieldsArr['ec_phone'] ?? '';
+    if ($phone && !isValidMobile($phone)) {
+        echo json_encode(['error' => 'شماره موبایل شخص باید ۱۱ رقم و با ۰۹ شروع شود.']);
+        exit;
+    }
+    if ($ecPhone && !isValidMobile($ecPhone)) {
+        echo json_encode(['error' => 'شماره تماس اضطراری باید ۱۱ رقم و با ۰۹ شروع شود.']);
+        exit;
+    }
+
+    $fields = json_encode($fieldsArr);
     $vis = json_encode($input['vis'] ?? []);
     $diseases = json_encode($input['diseases'] ?? []);
     
@@ -173,15 +205,30 @@ if ($action === 'get_profile_by_token') {
 // ==================== شمارش اسکن ====================
 if ($action === 'increment_scan') {
     $token = $input['token'] ?? '';
+    if (empty($token)) {
+        echo json_encode(['error' => 'توکن نامعتبر']);
+        exit;
+    }
     $stmt = $pdo->prepare("INSERT INTO scans (profile_token, count) VALUES (?, 1) ON DUPLICATE KEY UPDATE count = count + 1");
     $stmt->execute([$token]);
     echo json_encode(['success' => true]);
 }
 
+// ==================== دریافت تعداد اسکن‌ها ====================
+if ($action === 'get_scans') {
+    $stmt = $pdo->query("SELECT profile_token, count FROM scans");
+    $scans = [];
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $scans[$row['profile_token']] = (int)$row['count'];
+    }
+    echo json_encode($scans);
+}
+
+
 // ==================== ثبت سفارش ====================
 if ($action === 'place_order') {
-    $id = 'ORD-' . rand(1000, 9999);
-    $stmt = $pdo->prepare("INSERT INTO orders (id, customer_email, customer_name, product_name, linked_profile_id, linked_profile_name, linked_profile_token) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $id = 'ORD-' . rand(10000, 99999);
+    $stmt = $pdo->prepare("INSERT INTO orders (id, customer_email, customer_name, product_name, linked_profile_id, linked_profile_name, linked_profile_token, receiver_name, receiver_phone, receiver_address, receiver_postal, receiver_note, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')");
     $stmt->execute([
         $id, 
         $input['customer_email'] ?? '', 
@@ -189,9 +236,14 @@ if ($action === 'place_order') {
         $input['product_name'] ?? '', 
         $input['linked_profile_id'] ?? '', 
         $input['linked_profile_name'] ?? '', 
-        $input['linked_profile_token'] ?? ''
+        $input['linked_profile_token'] ?? '',
+        $input['receiver_name'] ?? '',
+        $input['receiver_phone'] ?? '',
+        $input['receiver_address'] ?? '',
+        $input['receiver_postal'] ?? '',
+        $input['receiver_note'] ?? ''
     ]);
-    echo json_encode(['success' => true]);
+    echo json_encode(['success' => true, 'id' => $id]);
 }
 
 // ==================== دریافت لیست کاربران (ادمین) ====================
@@ -219,6 +271,14 @@ if ($action === 'delete_user') {
     $email = $input['email'] ?? '';
     $stmt = $pdo->prepare("DELETE FROM users WHERE email = ?");
     $stmt->execute([$email]);
+    echo json_encode(['success' => true]);
+}
+
+// ==================== حذف سفارش (ادمین) ====================
+if ($action === 'delete_order') {
+    $id = $input['id'] ?? '';
+    $stmt = $pdo->prepare("DELETE FROM orders WHERE id = ?");
+    $stmt->execute([$id]);
     echo json_encode(['success' => true]);
 }
 ?>

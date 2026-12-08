@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ورود مدیر | همراه من</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
   :root { --bg: #f4f6f9; --card: #fff; --tx: #10243e; --mu: #5b6b82; --pr: #1d6fe8; --rd: #e5383b; --gr: #12a150; --bd: #e5e7eb; }
   * { box-sizing: border-box; }
@@ -27,20 +28,16 @@
   .tab-btn.active { background: var(--pr); color: #fff; border-color: var(--pr); }
   .table-container { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 15px; text-align: right; border-bottom: 1px solid var(--bd); font-size: 14px; }
+  th, td { padding: 15px; text-align: right; border-bottom: 1px solid var(--bd); font-size: 14px; vertical-align: middle; }
   th { color: var(--mu); font-weight: 600; }
   .btn-sm { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; font-family: inherit; font-size: 12px; color: #fff; margin-left: 5px; }
   .btn-g { background: var(--gr); } .btn-r { background: var(--rd); } .btn-b { background: var(--pr); } .btn-o { background: #6b7280; }
-  
-  /* استایل‌های پنجره مودال */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
   .modal-content { background: var(--card); border-radius: 16px; padding: 24px; width: 100%; max-width: 800px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
   .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--bd); padding-bottom: 10px; }
   .modal-header h3 { margin: 0; font-size: 20px; }
   .close-modal { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--mu); }
   .close-modal:hover { color: var(--rd); }
-  
-  /* استایل‌های جزئیات پروفایل */
   .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--bd); font-size: 14px; }
   .detail-row:last-child { border-bottom: none; }
   .detail-label { font-weight: 600; color: var(--mu); }
@@ -49,6 +46,11 @@
   .badge-public { background: #d9f5e5; color: #0b7a3b; }
   .badge-emergency { background: #ffe3e3; color: #9c1a1c; }
   .badge-private { background: #f3f4f6; color: #4b5563; }
+  .qr-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .qr-cell img { width: 50px; height: 50px; border: 1px solid var(--bd); border-radius: 4px; padding: 2px; background: #fff; cursor: pointer; transition: transform 0.2s; }
+  .qr-cell img:hover { transform: scale(1.5); z-index: 10; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .download-qr { font-size: 10px; color: var(--pr); cursor: pointer; text-decoration: none; margin-top: 2px; }
+  .download-qr:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -79,25 +81,13 @@
   <div class="table-container" id="table-content"></div>
 </div>
 
-<!-- مودال ۱: لیست پروفایل‌های کاربر -->
 <div class="modal-overlay" id="profile-modal">
   <div class="modal-content">
     <div class="modal-header">
-      <h3 id="modal-title">پروفایل‌های کاربر</h3>
+      <h3 id="modal-title">جزئیات</h3>
       <button class="close-modal" onclick="closeModal('profile-modal')">&times;</button>
     </div>
     <div id="modal-body"></div>
-  </div>
-</div>
-
-<!-- مودال ۲: جزئیات کامل پروفایل -->
-<div class="modal-overlay" id="details-modal" style="z-index: 1001;">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h3 id="details-title">جزئیات پروفایل</h3>
-      <button class="close-modal" onclick="closeModal('details-modal')">&times;</button>
-    </div>
-    <div id="details-body"></div>
   </div>
 </div>
 
@@ -164,6 +154,29 @@
     }
   }
 
+  function generateQRCode(token) {
+    const url = location.href.split('admin.html')[0] + 'index.html#scan-' + token;
+    try {
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      return qr.createDataURL(4, 0); 
+    } catch (e) {
+      console.error('QR error:', e);
+      return 'logo.png';
+    }
+  }
+
+  function downloadQR(token, name) {
+    const dataUrl = generateQRCode(token);
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = 'QR-' + (name || token) + '.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
   async function renderData(tab) {
     const container = document.getElementById('table-content');
     container.innerHTML = '<p style="text-align:center;color:var(--mu)">در حال بارگذاری...</p>';
@@ -194,18 +207,28 @@
       }
       container.innerHTML = `
         <table>
-          <thead><tr><th>ID سفارش</th><th>مشتری</th><th>محصول</th><th>پروفایل متصل</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+          <thead><tr><th>ID سفارش</th><th>مشتری</th><th>محصول</th><th>پروفایل متصل</th><th>QR</th><th>وضعیت</th><th>عملیات</th></tr></thead>
           <tbody>
-            ${orderList.map(o => `
+            ${orderList.map(o => {
+              const qrImg = o.linked_profile_token ? generateQRCode(o.linked_profile_token) : 'logo.png';
+              return `
               <tr>
                 <td><small>${o.id || ''}</small></td>
                 <td>${o.customer_name || '—'}</td>
                 <td>${o.product_name || '—'}</td>
                 <td>${o.linked_profile_name || 'نامشخص'}</td>
+                <td class="qr-cell">
+                  <img src="${qrImg}" alt="QR" title="QR پروفایل ${o.linked_profile_name}">
+                  <a class="download-qr" onclick="downloadQR('${o.linked_profile_token}', '${o.linked_profile_name}')">دانلود</a>
+                </td>
                 <td><span style="color:${o.status === 'done' ? 'var(--gr)' : 'var(--rd)'}">${o.status === 'done' ? 'تکمیل شده' : 'در انتظار'}</span></td>
-                <td>${o.status !== 'done' ? `<button class="btn-sm btn-g action-complete" data-id="${o.id}">تکمیل شد</button>` : ''}</td>
+                <td>
+                  ${o.status !== 'done' ? `<button class="btn-sm btn-g action-complete" data-id="${o.id}">تکمیل</button>` : ''}
+                  <button class="btn-sm btn-b action-view-order" data-id="${o.id}">جزئیات</button>
+                  <button class="btn-sm btn-r action-delete-order" data-id="${o.id}">حذف</button>
+                </td>
               </tr>
-            `).join('')}
+            `}).join('')}
           </tbody>
         </table>`;
     } else {
@@ -232,12 +255,14 @@
     }
   }
 
-  // ==================== Event Delegation ====================
   document.body.addEventListener('click', (e) => {
     const target = e.target;
     
     if (target.classList.contains('action-complete')) {
       completeOrder(target.dataset.id);
+    }
+    else if (target.classList.contains('action-delete-order')) {
+      deleteOrder(target.dataset.id);
     }
     else if (target.classList.contains('action-delete-user')) {
       deleteUser(target.dataset.email);
@@ -248,10 +273,19 @@
     else if (target.classList.contains('action-view-details')) {
       showProfileDetailsByIndex(target.dataset.index);
     }
+    else if (target.classList.contains('action-view-order')) {
+      showOrderDetails(target.dataset.id);
+    }
   });
 
   async function completeOrder(id) {
     await apiPost('complete_order', { id });
+    renderData('orders');
+  }
+
+  async function deleteOrder(id) {
+    if (!confirm('آیا از حذف این سفارش مطمئن هستید؟ این عمل غیرقابل بازگشت است.')) return;
+    await apiPost('delete_order', { id });
     renderData('orders');
   }
 
@@ -261,7 +295,6 @@
     renderData('users');
   }
 
-  // ==================== نمایش لیست پروفایل‌ها ====================
   function showUserProfiles(email, name) {
     document.getElementById('modal-title').textContent = `پروفایل‌های ${name} (${email})`;
     const modalBody = document.getElementById('modal-body');
@@ -291,15 +324,13 @@
     document.getElementById('profile-modal').style.display = 'flex';
   }
 
-  // ==================== نمایش جزئیات پروفایل ====================
   function showProfileDetailsByIndex(index) {
     const profile = currentUserProfiles[index];
     if (!profile) return;
 
-    document.getElementById('details-title').textContent = `جزئیات پروفایل: ${profile.name}`;
-    const detailsBody = document.getElementById('details-body');
+    document.getElementById('modal-title').textContent = `جزئیات پروفایل: ${profile.name}`;
+    const detailsBody = document.getElementById('modal-body');
 
-    // اگر داده‌ها از api به صورت رشته آمده باشند، اینجا به آبجکت تبدیل می‌شوند
     let fields = profile.fields || {};
     let vis = profile.vis || {};
     let diseases = profile.diseases || [];
@@ -330,7 +361,6 @@
       html += `<div class="detail-row"><span class="detail-label">بیماری‌ها</span><span class="detail-value" style="direction:rtl;text-align:right;">${diseases.join('، ')}</span></div>`;
     }
 
-    // بررسی می‌کنیم که fields حتما آبجکت باشد تا حلقه خطا ندهد
     if (typeof fields === 'object' && fields !== null) {
       for (const [key, value] of Object.entries(fields)) {
         if (!value) continue; 
@@ -351,7 +381,29 @@
     }
 
     detailsBody.innerHTML = html;
-    document.getElementById('details-modal').style.display = 'flex';
+    document.getElementById('profile-modal').style.display = 'flex';
+  }
+
+  async function showOrderDetails(orderId) {
+    const orders = await apiGet('get_orders');
+    const order = orders.find(o => o.id === orderId);
+    if (!order) return;
+
+    document.getElementById('modal-title').textContent = `جزئیات سفارش ${order.id}`;
+    const modalBody = document.getElementById('modal-body');
+    
+    modalBody.innerHTML = `
+      <div class="detail-row"><span class="detail-label">محصول</span><span class="detail-value">${order.product_name || '—'}</span></div>
+      <div class="detail-row"><span class="detail-label">پروفایل متصل</span><span class="detail-value">${order.linked_profile_name || '—'}</span></div>
+      <div class="detail-row"><span class="detail-label">نام گیرنده</span><span class="detail-value">${order.receiver_name || '—'}</span></div>
+      <div class="detail-row"><span class="detail-label">شماره تماس</span><span class="detail-value">${order.receiver_phone || '—'}</span></div>
+      <div class="detail-row"><span class="detail-label">آدرس</span><span class="detail-value" style="direction:rtl;text-align:right;">${order.receiver_address || '—'}</span></div>
+      <div class="detail-row"><span class="detail-label">کد پستی</span><span class="detail-value">${order.receiver_postal || '—'}</span></div>
+      <div class="detail-row"><span class="detail-label">توضیحات</span><span class="detail-value" style="direction:rtl;text-align:right;">${order.receiver_note || '—'}</span></div>
+      <div class="detail-row"><span class="detail-label">وضعیت</span><span class="detail-value">${order.status === 'done' ? 'تکمیل شده' : 'در انتظار'}</span></div>
+    `;
+    
+    document.getElementById('profile-modal').style.display = 'flex';
   }
 
   function closeModal(id) {
